@@ -1,0 +1,13 @@
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,Helvetica,sans-serif;margin:0;color:#111;background-size:cover;background-position:center}
+.overlay{position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45))}
+.site-header{position:relative;z-index:2;padding:1rem 2rem;color:white;display:flex;align-items:center;gap:1rem}
+.logo{height:56px;border-radius:8px}
+.logo-small{height:28px;opacity:.9}
+.menu a{margin-right:0.8rem;color:white;text-decoration:none;padding:.4rem .6rem;border-radius:6px}
+.content{position:relative;z-index:2;max-width:900px;margin:2.5rem auto;background:rgba(255,255,255,0.96);padding:1.5rem;border-radius:10px;box-shadow:0 8px 30px rgba(2,6,23,0.2)}
+button{background:#b91c1c;color:white;border:0;padding:.6rem 1rem;border-radius:8px;cursor:pointer}
+.top-notice{background:rgba(255,255,255,0.9);color:#111;margin-top:0.6rem;padding:0.5rem;border-radius:8px}
+.history{width:100%;border-collapse:collapse}
+.history th,.history td{padding:.6rem;border-bottom:1px solid #eee}
+.error{color:red}

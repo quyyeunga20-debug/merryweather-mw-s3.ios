@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MerryWeather-Time — Trang chính</title>
+  <link rel="stylesheet" href="/public/css/styles.css" />
+</head>
+<body style="background-image:url('<%= bgImage %>')">
+  <div class="overlay"></div>
+  <header class="site-header">
+    <img src="<%= mainLogo %>" class="logo" alt="logo" />
+    <h1>MerryWeather-Time</h1>
+    <% if (notification) { %>
+      <div class="top-notice"><strong><%= notification.title %></strong> — <%= notification.message %></div>
+    <% } %>
+    <nav class="menu">
+      <a href="/">Chấm công</a>
+      <a href="/history">Lịch sử</a>
+      <a href="/employees">Danh sách NV</a>
+      <a href="/rules">Nội quy</a>
+      <a href="/admin">Quản trị</a>
+      <a href="/logout">Đăng xuất</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <section>
+      <h2>Chấm công nhanh</h2>
+      <p>Nhập email để chấm công vào/ra.</p>
+      <input id="email" placeholder="email nhân viên" />
+      <button id="inBtn">Vào</button>
+      <button id="outBtn">Ra</button>
+      <p id="msg"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="<%= mainLogo %>" class="logo-small" alt="logo" />
+    <small>© MerryWeather Security</small>
+  </footer>
+
+  <script src="/public/js/script.js"></script>
+</body>
+</html>

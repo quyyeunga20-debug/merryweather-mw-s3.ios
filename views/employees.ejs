@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><title>Danh sách nhân viên</title><link rel="stylesheet" href="/public/css/styles.css" /></head><body style="background-image:url('<%= bgImage %>')">
+  <header class="site-header">
+    <img src="<%= mainLogo %>" class="logo" alt="logo" />
+    <nav class="menu">
+      <a href="/">Chấm công</a>
+      <a href="/history">Lịch sử</a>
+      <a href="/employees">Danh sách NV</a>
+      <a href="/rules">Nội quy</a>
+      <a href="/admin">Quản trị</a>
+      <a href="/logout">Đăng xuất</a>
+    </nav>
+  </header>
+  <main class="content">
+    <h2>Nhân viên</h2>
+    <ul>
+      <% users.forEach(u => { %>
+        <li><strong><%= u.name %></strong> — <%= u.email %> <% if (u.disabledClock) { %> (Chấm công tắt) <% } %></li>
+      <% }) %>
+    </ul>
+  </main>
+</body></html>

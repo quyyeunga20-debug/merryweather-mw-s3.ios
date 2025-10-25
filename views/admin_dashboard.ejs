@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><title>Admin Dashboard</title><link rel="stylesheet" href="/public/css/styles.css" /></head><body style="background-image:url('<%= bgImage %>')">
+  <header class="site-header">
+    <img src="<%= mainLogo %>" class="logo" alt="logo" />
+    <nav class="menu">
+      <a href="/">Chấm công</a>
+      <a href="/history">Lịch sử</a>
+      <a href="/employees">Danh sách NV</a>
+      <a href="/rules">Nội quy</a>
+      <a href="/admin">Quản trị</a>
+      <a href="/logout">Đăng xuất</a>
+    </nav>
+  </header>
+  <main class="content">
+    <h2>Admin Dashboard</h2>
+    <section>
+      <h3>Gửi thông báo</h3>
+      <form method="post" action="/admin/notify">
+        <input name="title" placeholder="Tiêu đề" /><br/>
+        <textarea name="message" placeholder="Nội dung"></textarea><br/>
+        <button>Gửi</button>
+      </form>
+    </section>
+
+    <section>
+      <h3>Danh sách nhân viên</h3>
+      <ul>
+        <% users.forEach(u => { %>
+          <li><%= u.name %> — <%= u.email %>
+            <form style="display:inline" method="post" action="/admin/toggleClock">
+              <input type="hidden" name="email" value="<%= u.email %>" />
+              <input type="hidden" name="disabled" value="<%= !u.disabledClock %>" />
+              <button><%= u.disabledClock ? 'Bật chấm công' : 'Tắt chấm công' %></button>
+            </form>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+  </main>
+</body></html>

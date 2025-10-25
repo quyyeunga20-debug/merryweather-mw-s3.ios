@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><title>Lịch sử chấm công</title><link rel="stylesheet" href="/public/css/styles.css" /></head><body style="background-image:url('<%= bgImage %>')">
+  <header class="site-header">
+    <img src="<%= mainLogo %>" class="logo" alt="logo" />
+    <nav class="menu">
+      <a href="/">Chấm công</a>
+      <a href="/history">Lịch sử</a>
+      <a href="/employees">Danh sách NV</a>
+      <a href="/rules">Nội quy</a>
+      <a href="/admin">Quản trị</a>
+      <a href="/logout">Đăng xuất</a>
+    </nav>
+  </header>
+  <main class="content">
+    <h2>Lịch sử</h2>
+    <table class="history">
+      <thead><tr><th>Thời gian</th><th>Email</th><th>Loại</th></tr></thead>
+      <tbody>
+      <% history.forEach(h => { %>
+        <tr><td><%= new Date(h.time).toLocaleString() %></td><td><%= h.userEmail %></td><td><%= h.type %></td></tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </main>
+</body></html>
